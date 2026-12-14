@@ -55,19 +55,19 @@
         .md-preview ol { list-style-type: decimal !important; margin-left: 1.5rem !important; padding-left: 0.5rem; margin-bottom: 0.5rem; }
         .md-preview li { display: list-item !important; margin-bottom: 0.25rem; }
 
-        .md-preview code { background-color: #fee2e2; padding: 0.2em 0.5em; border-radius: 6px; font-size: 95%; font-family: monospace; color: #be185d; }
-        .md-preview pre { background-color: #1e293b; color: #f8fafc; padding: 1.5rem; border-radius: 10px; overflow-x: auto; margin-bottom: 1.5rem; line-height: 1.5 !important; }
+        .md-preview code { background-color: #fee2e2; padding: 0.2em 0.5em; border-radius: 4px; font-size: 95%; font-family: monospace; color: #be185d; }
+        .md-preview pre { background-color: #1e293b; color: #f8fafc; padding: 1.5rem; border-radius: 4px; overflow-x: auto; margin-bottom: 1.5rem; line-height: 1.5 !important; }
         .md-preview pre code { background-color: transparent; color: inherit; padding: 0; font-size: 17px; }
         .md-preview a { color: #2563eb; text-decoration: underline; font-weight: bold; cursor: pointer; transition: all 0.2; }
         .md-preview a:hover { color: #1e40af; text-decoration-style: dashed; }
 
         .custom-img-wrapper { position: relative; display: inline-block; margin: 14px 0; vertical-align: bottom; max-width: 100%; z-index: 1; }
-        .custom-img-wrapper img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; transition: outline 0.2s, box-shadow 0.2s; }
+        .custom-img-wrapper img { max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; transition: outline 0.2s, box-shadow 0.2s; }
         .custom-img-wrapper:not(.locked) img { outline: 3px dashed #eab308; outline-offset: 2px; cursor: nwse-resize; }
         .custom-img-wrapper.locked img { user-select: none; -webkit-user-drag: none; outline: none !important; box-shadow: none !important; }
         .custom-img-wrapper.locked::after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 10; cursor: grab; }
         .custom-img-wrapper.locked:active::after { cursor: grabbing; }
-        .img-lock-btn { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; box-shadow: 0 2px 5px rgba(0,0,0,0.2); font-size: 10px; transition: all 0.2s; }
+        .img-lock-btn { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 4px; background-color: #22c55e; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; box-shadow: 0 2px 5px rgba(0,0,0,0.2); font-size: 10px; transition: all 0.2s; }
         .img-lock-btn.locked { background-color: #ef4444; }
 
         [contenteditable]:empty:before { content: attr(placeholder); color: #cbd5e1; pointer-events: none; display: block; }
@@ -76,7 +76,7 @@
         .no-select { user-select: none; -webkit-user-select: none; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
         .line-numbers { font-family: monospace; text-align: right; padding-right: 8px; color: #94a3b8; user-select: none; }
@@ -104,7 +104,7 @@
             <div class="p-2 border-b border-slate-200 dark:border-slate-700 space-y-2 flex-shrink-0 bg-slate-100/60 dark:bg-slate-800/60">
                 <div class="relative flex items-center">
                     <i class="fa-solid fa-magnifying-glass absolute left-2 text-slate-400 text-[14px]"></i>
-                    <input type="text" id="left-search-input" oninput="renderDateTreeMenu()" placeholder="搜索关键字..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-600 rounded-full py-1 pl-6 pr-2 text-[13px] font-bold outline-none focus:border-blue-500 transition-all shadow-inner">
+                    <input type="text" id="left-search-input" oninput="renderDateTreeMenu()" placeholder="搜索关键字..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-600 rounded py-1 pl-6 pr-2 text-[13px] font-bold outline-none focus:border-blue-500 transition-all shadow-inner">
                 </div>
                 
                 <div class="flex items-center justify-between px-1">
@@ -134,7 +134,7 @@
         <section id="middle-panel" class="bg-white dark:bg-slate-950 flex flex-col flex-1 overflow-hidden min-w-0 transition-colors duration-300 relative">
             
             <!-- 一键呼出侧栏的固定把手 -->
-            <div id="float-toggle-handle" onclick="toggleLeftPanel()" class="absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-20 bg-gradient-to-b from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white cursor-pointer flex items-center justify-center rounded-r-xl shadow-lg z-[60] transition-all border border-l-0 border-orange-400 opacity-90 hover:opacity-100" title="展开/收起侧栏">
+            <div id="float-toggle-handle" onclick="toggleLeftPanel()" class="absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-20 bg-gradient-to-b from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white cursor-pointer flex items-center justify-center rounded-r shadow-lg z-[60] transition-all border border-l-0 border-orange-400 opacity-90 hover:opacity-100" title="展开/收起侧栏">
                 <i id="sidebar-float-icon" class="fa-solid fa-caret-left text-[11px] transition-transform duration-300"></i>
             </div>
 
@@ -171,7 +171,7 @@
                             <button onclick="toggleSettingsMenu(event)" title="系统设置" data-i18n-title="title-settings" class="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black px-2 py-1 rounded text-[11px] transition-all shadow-sm flex items-center justify-center border border-slate-700 whitespace-nowrap">
                                 <i class="fa-solid fa-gear pointer-events-none bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent"></i>
                             </button>
-                            <div id="settings-dropdown" class="hidden fixed mt-1 w-45 bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col py-1 z-[10000] right-0">
+                            <div id="settings-dropdown" class="hidden fixed mt-1 w-45 bg-white dark:bg-slate-800 rounded shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col py-1 z-[10000] right-0">
                                 <button onclick="toggleLanguage(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
                                     <i class="fa-solid fa-language text-lg text-blue-500 w-4 text-center"></i> <span data-i18n="lang-toggle">切换语言 / EN</span>
                                 </button>
@@ -222,7 +222,7 @@
                                 <i class="fa-solid fa-palette pointer-events-none bg-gradient-to-tr from-red-500 via-yellow-500 to-blue-500 bg-clip-text text-transparent"></i>
                                 <i class="fa-solid fa-chevron-down text-[8px] opacity-70 pointer-events-none"></i>
                             </button>
-                            <div id="color-dropdown-menu" class="hidden fixed mt-1 w-20 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 p-1.5 gap-1.5 z-[11000]">
+                            <div id="color-dropdown-menu" class="hidden fixed mt-1 w-20 bg-white dark:bg-slate-800 rounded shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 p-1.5 gap-1.5 z-[11000]">
                                 <button onmousedown="event.preventDefault();" onclick="execCmd('foreColor', '#000000'); document.getElementById('color-dropdown-menu').classList.add('hidden');" class="py-0.5 text-[11px] font-bold text-white hover:opacity-80 rounded shadow-sm flex items-center justify-center" style="background-color: #0f172a;" data-i18n="color-black">黑</button>
                                 <button onmousedown="event.preventDefault();" onclick="execCmd('foreColor', '#ffffff'); document.getElementById('color-dropdown-menu').classList.add('hidden');" class="py-0.5 text-[11px] font-bold text-slate-800 hover:opacity-80 rounded shadow-sm border border-slate-300 flex items-center justify-center" style="background-color: #ffffff;" data-i18n="color-white">白</button>
                                 <button onmousedown="event.preventDefault();" onclick="execCmd('foreColor', '#ef4444'); document.getElementById('color-dropdown-menu').classList.add('hidden');" class="py-0.5 text-[11px] font-bold text-white hover:opacity-80 rounded shadow-sm flex items-center justify-center" style="background-color: #ef4444;" data-i18n="color-red">红</button>
@@ -241,7 +241,7 @@
                                 <i class="fa-solid fa-align-left pointer-events-none text-cyan-600 dark:text-cyan-400"></i>
                                 <i class="fa-solid fa-chevron-down text-[8px] opacity-70 pointer-events-none"></i>
                             </button>
-                            <div id="align-dropdown-menu" class="hidden fixed mt-1 w-28 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 flex flex-col py-1 z-[11000] text-xs font-bold">
+                            <div id="align-dropdown-menu" class="hidden fixed mt-1 w-28 bg-white dark:bg-slate-800 rounded shadow-xl border border-slate-200 dark:border-slate-700 flex flex-col py-1 z-[11000] text-xs font-bold">
                                 <button onmousedown="event.preventDefault();" onclick="execCmd('justifyLeft'); document.getElementById('align-dropdown-menu').classList.add('hidden');" class="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-solid fa-align-left w-4 text-center text-blue-500"></i> <span data-i18n="title-align-left">左对齐</span></button>
                                 <button onmousedown="event.preventDefault();" onclick="execCmd('justifyCenter'); document.getElementById('align-dropdown-menu').classList.add('hidden');" class="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-solid fa-align-center w-4 text-center text-blue-500"></i> <span data-i18n="title-align-center">居中对齐</span></button>
                                 <button onmousedown="event.preventDefault();" onclick="execCmd('justifyRight'); document.getElementById('align-dropdown-menu').classList.add('hidden');" class="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-solid fa-align-right w-4 text-center text-blue-500"></i> <span data-i18n="title-align-right">右对齐</span></button>
@@ -293,25 +293,25 @@
                     <i class="fa-solid fa-dumpster-fire text-red-500"></i> <span data-i18n="trash-title">回收站</span> (<span id="trash-count-badge">0</span>)
                 </span>
                 <div class="flex items-center gap-2">
-                    <button onclick="recoverAllTrash()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-0.5 rounded-xl text-xs transition-all shadow border border-emerald-500 flex items-center justify-center gap-1"><i class="fa-solid fa-trash-arrow-up"></i> <span data-i18n="btn-recover">恢复</span></button>
-                    <button onclick="clearTrashCompletely()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black py-0.5 rounded-xl text-xs transition-all shadow border border-red-500 flex items-center justify-center gap-1"><i class="fa-solid fa-fire"></i> <span data-i18n="btn-empty">清空</span></button>
+                    <button onclick="recoverAllTrash()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-0.5 rounded text-xs transition-all shadow border border-emerald-500 flex items-center justify-center gap-1"><i class="fa-solid fa-trash-arrow-up"></i> <span data-i18n="btn-recover">恢复</span></button>
+                    <button onclick="clearTrashCompletely()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black py-0.5 rounded text-xs transition-all shadow border border-red-500 flex items-center justify-center gap-1"><i class="fa-solid fa-fire"></i> <span data-i18n="btn-empty">清空</span></button>
                 </div>
             </div>
             <div id="right-trash-flow" class="flex-1 overflow-y-auto p-2 space-y-2 bg-slate-100/50 dark:bg-slate-800/50"></div>
         </aside>
     </div>
 
-    <div id="date-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl py-1.5 w-40 z-[999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
+    <div id="date-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-2xl py-1.5 w-40 z-[999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
         <button onclick="menuAddDateComment()" class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-regular fa-comment text-blue-500"></i> <span>添加备注</span></button>
         <button onclick="menuDeleteDateGroup()" class="w-full text-left px-4 py-2 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 border-t border-slate-100 dark:border-slate-700 flex items-center gap-2"><i class="fa-regular fa-trash-can"></i> <span>删除今日笔记</span></button>    
     </div>
 
-    <div id="note-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl py-1.5 w-32 z-[9999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
+    <div id="note-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-2xl py-1.5 w-32 z-[9999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
         <button onclick="menuRenameNote()" class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-regular fa-pen-to-square text-blue-500"></i> <span>重命名</span></button>
         <button onclick="menuDeleteNote()" class="w-full text-left px-4 py-2 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 border-t border-slate-100 dark:border-slate-700 flex items-center gap-2"><i class="fa-regular fa-trash-can"></i> <span>删除笔记</span></button>
     </div>
 
-    <div id="img-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl py-1 w-28 z-[9999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
+    <div id="img-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-2xl py-1 w-28 z-[9999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
         <button onclick="window.imgMenuAction('download')" class="w-full text-left px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-solid fa-download text-blue-500"></i> <span data-i18n="img-download">下载</span></button>
         <button onclick="window.imgMenuAction('copy')" class="w-full text-left px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-regular fa-copy text-emerald-500"></i> <span data-i18n="img-copy">复制</span></button>
         <button onclick="window.imgMenuAction('cut')" class="w-full text-left px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 border-b border-slate-100 dark:border-slate-700"><i class="fa-solid fa-scissors text-amber-500"></i> <span data-i18n="img-cut">剪切</span></button>
@@ -319,7 +319,7 @@
     </div>
 
     <div id="about-modal" class="hidden fixed inset-0 bg-black/50 z-[99999] flex items-center justify-center p-4 transition-opacity">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700">
+        <div class="bg-white dark:bg-slate-800 rounded shadow-2xl w-full max-w-md overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700">
             <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
                 <h3 class="font-black text-lg text-slate-800 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-circle-info text-blue-500"></i> <span data-i18n="about-soft">关于软件</span></h3>
                 <button onclick="closeAboutModal()" class="text-slate-400 hover:text-red-500 transition-colors"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -340,7 +340,7 @@
                 </p>
             </div>
             <div class="px-5 py-3 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-700 flex justify-end">
-                <button onclick="closeAboutModal()" class="px-4 py-1.5 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg shadow-sm transition-colors text-sm" data-i18n="btn-got-it">我知道了</button>
+                <button onclick="closeAboutModal()" class="px-4 py-1.5 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded shadow-sm transition-colors text-sm" data-i18n="btn-got-it">我知道了</button>
             </div>
         </div>
     </div>
@@ -617,7 +617,7 @@
                 const meta = dateMetadata[dStr];
 
                 const groupDiv = document.createElement('div');
-                groupDiv.className = "bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm";
+                groupDiv.className = "bg-white dark:bg-slate-800/60 rounded border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm";
                 
                 const head = document.createElement('div');
                 head.className = "p-1 bg-slate-100/70 dark:bg-slate-900/40 flex items-center justify-between cursor-pointer hover:bg-slate-200/50 transition-colors date-drop-target";
@@ -675,7 +675,7 @@
                     groupMap[dStr].forEach(note => {
                         const isSelected = note.id === activeNoteId;
                         const item = document.createElement('div');
-                        item.className = `px-1 py-0.5 rounded-lg text-[13px] font-bold cursor-pointer truncate flex items-center justify-between group transition-all ${isSelected ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-800 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50'}`;
+                        item.className = `px-1 py-0.5 rounded text-[13px] font-bold cursor-pointer truncate flex items-center justify-between group transition-all ${isSelected ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-800 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50'}`;
                         item.innerHTML = `
                             <div class="flex items-center gap-1 truncate flex-1 pr-1">
                                 <i class="fa-regular fa-file-lines opacity-60"></i>
@@ -1092,7 +1092,7 @@
             if (rightPanelClosed) return;
             if (trashBin.length === 0) { container.innerHTML = `<p class="text-center py-8 text-slate-400 text-xs font-bold flex flex-col items-center gap-2"><i class="fa-solid fa-wind text-2xl"></i> 回收站为空</p>`; return; }
             trashBin.forEach((note) => {
-                const card = document.createElement('div'); card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-1 px-2 rounded-lg relative group text-xs shadow-sm hover:shadow transition-all mb-1 cursor-pointer";
+                const card = document.createElement('div'); card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-1 px-2 rounded relative group text-xs shadow-sm hover:shadow transition-all mb-1 cursor-pointer";
                 card.onclick = (e) => { if (!e.target.closest('button')) { document.getElementById('note-title-input').value = "[回收站预览] " + (note.title || '无标题'); document.getElementById('note-editor-richtext').innerHTML = note.content; } };
                 card.innerHTML = `
                     <div class="pr-14 truncate">

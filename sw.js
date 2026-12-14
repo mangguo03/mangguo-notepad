@@ -1,13 +1,13 @@
 // 每次修改了 index.html 的代码，就把这里的版本号改一下（推荐用日期+序号）
-const CACHE_NAME = 'local-notes-2026-07-08-08'; 
+const CACHE_NAME = 'local-notes-2026-12-14-01'; 
 
 // 核心清单：先把最重要的骨架文件塞进缓存
 const ASSETS = [
     './',
     './index.html',
     './manifest.json',
-    './192.png',
-    './512.png'
+    './mangguo192.png',
+    './mangguo512.png'
 ];
 
 // 1. 安装阶段：下载核心文件，并强制立即生效
