@@ -112,7 +112,7 @@
         .lp-group:first-child::after, .lp-group.lp-first::after { display: none; }
         .lp-group.lp-first { padding-top: 0; }
         .lp-group.lp-first::before { top: 5px; }
-        .lp-year { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; background: #f7fcf8; padding: 6px 2px 8px; margin: 4px 0 2px; border-radius: 8px; }
+        .lp-year { position: sticky; top: -12px; z-index: 2; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; background: #f7fcf8; padding: 6px 2px 8px; margin: 4px 0 2px; border-radius: 8px; }
         .lp-year:hover { background: #eefaf1; }
         .dark .lp-year { background: #0e1712; }
         .dark .lp-year:hover { background: #12241a; }
@@ -158,16 +158,17 @@
 
     <input type="file" id="import-md-input" accept=".md" class="hidden" onchange="handleImportFile(event, 'md')">
     <input type="file" id="import-txt-input" accept=".txt" class="hidden" onchange="handleImportFile(event, 'txt')">
+    <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" onchange="handleImportBackup(event)">
 
     <div id="workspace-container" class="flex flex-1 overflow-hidden w-full bg-slate-200 dark:bg-slate-900 transition-colors duration-300">
         
         <!-- 2. 左侧栏：日期归档列表 -->
-        <aside id="left-panel" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col flex-shrink-0 overflow-hidden border-r border-slate-200 panel-large-text transition-all relative z-50 h-full" style="width: 180px; min-width: 110px; max-width: 200px;">
+        <aside id="left-panel" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col flex-shrink-0 overflow-hidden border-r border-slate-200 panel-large-text transition-all relative z-50 h-full" style="width: 180px; min-width: 110px; max-width: 340px;">
             <!-- 顶部关键字搜索与排序 -->
             <div class="lp-top p-2.5 space-y-2 flex-shrink-0">
                 <div class="relative flex items-center">
                     <i class="fa-solid fa-magnifying-glass absolute left-2 text-slate-400 text-[14px]"></i>
-                    <input type="text" id="left-search-input" oninput="renderDateTreeMenu()" placeholder="搜索关键字..." class="lp-search w-full py-1.5 pl-7 pr-2 text-[13px] outline-none transition-all">
+                    <input type="text" id="left-search-input" oninput="renderDateTreeMenu()" placeholder="搜索关键字..." data-i18n-placeholder="search-placeholder" class="lp-search w-full py-1.5 pl-7 pr-2 text-[13px] outline-none transition-all">
                 </div>
                 
                 <div class="flex items-center justify-between px-1">
@@ -245,6 +246,23 @@
                                 </button>
                                 <button onclick="setTheme('dark'); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
                                     <i class="fa-solid fa-moon text-blue-400 w-4 text-center"></i> <span data-i18n="theme-dark">深色</span>
+                                </button>
+                                <button onclick="setTheme('system'); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-solid fa-circle-half-stroke text-emerald-500 w-4 text-center"></i> <span data-i18n="theme-sys">跟随系统</span>
+                                </button>
+                                <div class="h-px bg-slate-100 dark:bg-slate-700 w-full my-1"></div>
+                                <div class="px-4 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 font-black tracking-widest uppercase" data-i18n="title-import-export">导入导出</div>
+                                <button onclick="exportBackup(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-solid fa-download text-emerald-500 w-4 text-center"></i> <span data-i18n="btn-export-backup">导出备份</span>
+                                </button>
+                                <button onclick="document.getElementById('import-backup-input').click(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-solid fa-upload text-blue-500 w-4 text-center"></i> <span data-i18n="btn-import-backup">导入备份</span>
+                                </button>
+                                <button onclick="triggerImport('md'); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-brands fa-markdown text-violet-500 w-4 text-center"></i> <span data-i18n="btn-import-md">导入 MD</span>
+                                </button>
+                                <button onclick="triggerImport('txt'); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-regular fa-file-lines text-amber-500 w-4 text-center"></i> <span data-i18n="btn-import-txt">导入 TXT</span>
                                 </button>
                                 <div class="h-px bg-slate-100 dark:bg-slate-700 w-full my-1"></div>
                                 <button onclick="showAboutModal(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
@@ -344,6 +362,10 @@
                     <div id="note-editor-richtext" contenteditable="true" oninput="handleEditorInput()" placeholder="在这里直接排版书写，试试输入 # 加空格..." data-i18n-placeholder="note-content-placeholder" class="md-preview w-full flex-1 outline-none text-slate-800 dark:text-slate-200 break-words"></div>
                 </div>
             </div>
+            <div id="editor-status-bar" class="flex items-center justify-between px-3 py-1 text-[11px] font-bold text-slate-400 dark:text-slate-500 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 select-none flex-shrink-0">
+                <span id="word-count">0 字</span>
+                <span id="save-status"></span>
+            </div>
         </section>
 
         <div id="resizer-right" class="resizer hidden dark:bg-slate-700"></div>
@@ -369,6 +391,7 @@
     </div>
 
     <div id="note-context-menu" class="hidden fixed bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-2xl py-1.5 w-32 z-[9999] text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
+        <button onclick="menuTogglePin()" class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-solid fa-thumbtack text-emerald-500"></i> <span id="menu-pin-label" data-i18n="menu-pin">置顶笔记</span></button>
         <button onclick="menuRenameNote()" class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i class="fa-regular fa-pen-to-square text-blue-500"></i> <span>重命名</span></button>
         <button onclick="menuDeleteNote()" class="w-full text-left px-4 py-2 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 border-t border-slate-100 dark:border-slate-700 flex items-center gap-2"><i class="fa-regular fa-trash-can"></i> <span>删除笔记</span></button>
     </div>
@@ -397,7 +420,7 @@
                 </ul>
                 <p class="text-xs text-slate-400 mt-4 leading-relaxed">
                     开发者：lele <br>
-                    项目地址：<a href="https://github.com/mangguo02/my-cloud-notepad" target="_blank" class="text-blue-500 hover:underline">点击访问 GitHub 仓库</a> <br>
+                    项目地址：<a href="https://github.com/mangguo03/mangguo-notepad" target="_blank" class="text-blue-500 hover:underline">点击访问 GitHub 仓库</a> <br>
                     发布日期：2026年6月
                 </p>
             </div>
@@ -424,7 +447,7 @@
                 'title-align-left': '左对齐', 'title-align-center': '居中对齐', 'title-align-right': '右对齐', 'title-align-full': '两端对齐',
                 'search-placeholder': '搜索...', 'note-title-placeholder': '此处输入新随笔标题...', 'note-content-placeholder': '在这里直接排版书写，试试输入 # 加空格...',
                 'img-download': '下载', 'img-copy': '复制', 'img-cut': '剪切', 'img-delete': '删除', 'btn-got-it': '我知道了',
-                'title-import-export': '导入导出', 'title-settings': '设置', 'title-history': '历史', 'title-ul': '无序列表', 'title-ol': '有序列表', 'title-code': '代码', 'title-clear': '清除格式', 'title-img': '插入图片', 'title-outdent': '减少缩进', 'title-indent': '增加缩进'
+                'title-import-export': '导入导出', 'btn-export-backup': '导出备份', 'btn-import-backup': '导入备份', 'btn-import-md': '导入 MD', 'btn-import-txt': '导入 TXT', 'pinned-title': '置顶', 'menu-pin': '置顶笔记', 'menu-unpin': '取消置顶', 'title-settings': '设置', 'title-history': '历史', 'title-ul': '无序列表', 'title-ol': '有序列表', 'title-code': '代码', 'title-clear': '清除格式', 'title-img': '插入图片', 'title-outdent': '减少缩进', 'title-indent': '增加缩进'
             },
             en: {
                 'theme-title': 'Theme', 'theme-light': 'Light', 'theme-dark': 'Dark', 'theme-sys': 'System',
@@ -438,7 +461,7 @@
                 'title-align-left': 'Left', 'title-align-center': 'Center', 'title-align-right': 'Right', 'title-align-full': 'Justify',
                 'search-placeholder': 'Search...', 'note-title-placeholder': 'Enter new title here...', 'note-content-placeholder': 'Start writing here, try typing # then space...',
                 'img-download': 'Download', 'img-copy': 'Copy', 'img-cut': 'Cut', 'img-delete': 'Delete', 'btn-got-it': 'Got it',
-                'title-import-export': 'Import/Export', 'title-settings': 'Settings', 'title-history': 'History', 'title-ul': 'Bullet', 'title-ol': 'Numbered', 'title-code': 'Code', 'title-clear': 'Clear', 'title-img': 'Insert Image', 'title-outdent': 'Outdent', 'title-indent': 'Indent'
+                'title-import-export': 'Import/Export', 'btn-export-backup': 'Export Backup', 'btn-import-backup': 'Import Backup', 'btn-import-md': 'Import MD', 'btn-import-txt': 'Import TXT', 'pinned-title': 'Pinned', 'menu-pin': 'Pin Note', 'menu-unpin': 'Unpin', 'title-settings': 'Settings', 'title-history': 'History', 'title-ul': 'Bullet', 'title-ol': 'Numbered', 'title-code': 'Code', 'title-clear': 'Clear', 'title-img': 'Insert Image', 'title-outdent': 'Outdent', 'title-indent': 'Indent'
             }
         };
 
@@ -517,6 +540,20 @@
         let savedEditorRange = null; // 💡 新增：用于记录正文的选中状态
 
 
+        function escapeHtml(str) { return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+        function stripTags(html) { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent || ''; }
+        function uid() { return 'md_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+        let isTrashPreview = false;
+        let saveFailedNotified = false;
+        function updateWordCount() {
+            const editor = document.getElementById('note-editor-richtext');
+            const el = document.getElementById('word-count');
+            if (!editor || !el) return;
+            const text = (editor.textContent || '').replace(/\u200b/g, '');
+            const chars = text.replace(/\s/g, '').length;
+            el.textContent = currentLang === 'zh' ? `共 ${chars} 字` : `${chars} chars`;
+        }
+        function setSaveStatus(text) { const el = document.getElementById('save-status'); if (el) el.textContent = text; }
         function getDateStr(timestamp) {
             const d = new Date(timestamp);
             const y = d.getFullYear(); const m = String(d.getMonth() + 1).padStart(2, '0'); const day = String(d.getDate()).padStart(2, '0');
@@ -546,7 +583,10 @@
             });
             document.addEventListener('keydown', function(e) {
                 if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFindReplacePanel(); }
+                if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveLocalData(); }
+                if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); createNewNoteByDate(getDateStr(Date.now())); }
             });
+            window.addEventListener('beforeunload', () => { saveLocalData(); });
 
             applyTheme(localStorage.getItem('app-theme') || 'system');
             updateLanguageUI();
@@ -565,11 +605,17 @@
                     if (data.trashBin) trashBin = data.trashBin;
                     if (data.dateMetadata) dateMetadata = data.dateMetadata;
                 }
-                
-                if (notes.length === 0) {
+                // 回收站超过 30 天自动清理（旧数据无 deletedAt 的从今天起算）
+                const purgeBefore = Date.now() - 30 * 24 * 3600 * 1000;
+                trashBin.forEach(n => { if (!n.deletedAt) n.deletedAt = Date.now(); });
+                const trashBefore = trashBin.length;
+                trashBin = trashBin.filter(n => n.deletedAt >= purgeBefore);
+                if (trashBin.length !== trashBefore) saveLocalData();
+
+                if (!data && notes.length === 0) {
                     const today = getDateStr(Date.now());
                     notes.push({
-                        id: 'md_' + Date.now(),
+                        id: uid(),
                         title: '🚀 本地记事本操作说明',
                         content: '欢迎使用！<br>• 左侧全自动按生成当天的日期归类。<br>• 中间的图标工具完备可用，插入图片支持缩放与安全锁。<br>• 快捷键 `Ctrl+F` 或点击查找按钮唤醒高亮替换区。<br>• 回收站保留您的历史痕迹。',
                         dateStr: today, updatedAt: Date.now()
@@ -586,12 +632,24 @@
                 }
             } catch (error) {
                 console.error("加载本地失败", error);
+                alert(currentLang === 'zh' ? '本地数据加载失败，已打开空白笔记。原数据未被覆盖，请勿清缓存，可尝试刷新。' : 'Failed to load local data. A blank note was opened; your data was not overwritten.');
+                if (notes.length === 0) createNewNoteByDate(getDateStr(Date.now()));
             }
         }
 
         async function saveLocalData() {
-            const allData = { notes, trashBin, dateMetadata };
-            try { await localforage.setItem(`LocalNotes_DateCore_Pro_V1`, allData); } catch (error) {}
+            const allData = { notes, trashBin, dateMetadata, initialized: true };
+            try {
+                await localforage.setItem(`LocalNotes_DateCore_Pro_V1`, allData);
+                const now = new Date();
+                setSaveStatus((currentLang === 'zh' ? '已保存 ' : 'Saved ') + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0'));
+            } catch (error) {
+                setSaveStatus(currentLang === 'zh' ? '⚠ 保存失败' : '⚠ Save failed');
+                if (!saveFailedNotified) {
+                    saveFailedNotified = true;
+                    alert(currentLang === 'zh' ? '保存失败：浏览器存储空间可能已满。请先用「设置 → 导出备份」保存数据，再清理回收站或大图片。' : 'Save failed: browser storage may be full. Export a backup first, then clean the trash or large images.');
+                }
+            }
         }
 
         function refreshAllViews() {
@@ -606,13 +664,14 @@
         // -----------------------------
         function createTopNote() {
             const input = document.getElementById('top-quick-title');
+            if (!input) { createNewNoteByDate(getDateStr(Date.now())); return; }
             const t = input.value.trim();
-            const newDoc = { id: 'md_' + Date.now(), title: t, content: '', dateStr: getDateStr(Date.now()), updatedAt: Date.now() };
+            const newDoc = { id: uid(), title: t, content: '', dateStr: getDateStr(Date.now()), updatedAt: Date.now() };
             notes.unshift(newDoc); input.value = ''; saveLocalData(); openNote(newDoc.id);
         }
 
         function createNewNoteByDate(dateStr) {
-            const newDoc = { id: 'md_' + Date.now(), title: '', content: '', dateStr: dateStr, updatedAt: Date.now() };
+            const newDoc = { id: uid(), title: '', content: '', dateStr: dateStr, updatedAt: Date.now() };
             notes.unshift(newDoc); saveLocalData(); openNote(newDoc.id);
         }
 
@@ -620,7 +679,13 @@
         function createNewDateFolder() {
             const defaultDate = getDateStr(Date.now());
             const d = prompt("请输入您要归档的自定义日期 (格式如 2026-06-20):", defaultDate);
-            if(d && d.trim()) { createNewNoteByDate(d.trim()); }
+            if(d && d.trim()) {
+                const v = d.trim();
+                const m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                const dt = m ? new Date(+m[1], +m[2]-1, +m[3]) : null;
+                if (!dt || dt.getFullYear() !== +m[1] || dt.getMonth() !== +m[2]-1 || dt.getDate() !== +m[3]) { alert('日期格式不对，请用如 2026-06-20'); return; }
+                createNewNoteByDate(v);
+            }
         }
 
         function toggleDateOrder() {
@@ -658,12 +723,26 @@
             let finalKeyword = keyword || gKeyword;
             let displayNotes = notes;
             if(finalKeyword) {
-                displayNotes = notes.filter(n => (n.title||'').toLowerCase().includes(finalKeyword) || (n.content||'').toLowerCase().includes(finalKeyword));
+                displayNotes = notes.filter(n => (n.title||'').toLowerCase().includes(finalKeyword) || stripTags(n.content).toLowerCase().includes(finalKeyword));
             }
             // 新增：如果有日期筛选条件，则只保留符合该日期的笔记
             if (currentFilterDateStr) {
                 displayNotes = displayNotes.filter(n => n.dateStr === currentFilterDateStr);
             }
+
+            const pinnedNotes = displayNotes.filter(n => n.pinned);
+            if (pinnedNotes.length > 0) {
+                const pinHead = document.createElement('div');
+                pinHead.className = "lp-year";
+                pinHead.style.cursor = 'default';
+                pinHead.innerHTML = `<i class="fa-solid fa-thumbtack caret"></i><b>${t('pinned-title')}</b><span class="line"></span><span class="count">${pinnedNotes.length} ${currentLang === 'zh' ? '篇' : 'notes'}</span>`;
+                container.appendChild(pinHead);
+                const pinList = document.createElement('div');
+                pinList.className = "lp-group lp-first";
+                pinnedNotes.forEach(note => pinList.appendChild(buildNoteItem(note, finalKeyword)));
+                container.appendChild(pinList);
+            }
+            displayNotes = displayNotes.filter(n => !n.pinned);
 
             let groupMap = {};
             displayNotes.forEach(n => {
@@ -725,12 +804,16 @@
                 const caret = meta.collapsed ? "fa-caret-right" : "fa-caret-down";
                 
                 // 2. 将 2026-06-19 精简为 26/06/19 格式，省出大量空间
-                const shortDate = dStr.substring(5).replace(/-/g, '/'); // 年份已在栏头，只显示月/日
+                let shortDate = dStr.substring(5).replace(/-/g, '/'); // 年份已在栏头，只显示月/日
+                if (currentLang === 'zh') {
+                    if (dStr === getDateStr(Date.now())) shortDate = '今天 ' + shortDate;
+                    else if (dStr === getDateStr(Date.now() - 86400000)) shortDate = '昨天 ' + shortDate;
+                }
                 
                 leftArea.innerHTML = `
                     <i class="fa-solid ${caret} w-2.5" style="color:#16a34a"></i>
                     <span>${shortDate}</span>
-                    ${meta.comment ? `<span class="text-[8px] font-normal text-amber-700 bg-amber-100 dark:bg-amber-900/50 dark:text-amber-300 px-0.5 rounded truncate max-w-[40px] ml-0.5 tracking-normal">${meta.comment}</span>` : ''}
+                    ${meta.comment ? `<span class="text-[8px] font-normal text-amber-700 bg-amber-100 dark:bg-amber-900/50 dark:text-amber-300 px-0.5 rounded truncate max-w-[40px] ml-0.5 tracking-normal">${escapeHtml(meta.comment)}</span>` : ''}
                 `;
 
                 const rightActions = document.createElement('div');
@@ -757,30 +840,49 @@
                 if(!meta.collapsed) {
                     const listContainer = document.createElement('div');
                     listContainer.className = "lp-list";
-                    groupMap[dStr].forEach(note => {
-                        const isSelected = note.id === activeNoteId;
-                        const item = document.createElement('div');
-                        item.className = `lp-note group ${isSelected ? 'sel' : ''}`;
-                        item.innerHTML = `
-                            <div class="flex items-center gap-1 truncate flex-1 pr-1">
-                                <i class="fa-regular fa-file-lines opacity-60"></i>
-                                <span class="truncate">${(note.title && note.title.trim() !== '') ? note.title : (note.content ? note.content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim().substring(0, 10) || '无标题' : '无标题')}</span>
-                            </div>
-                            <button class="opacity-0 group-hover:opacity-100 hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-900/40 px-1 py-0.5 rounded transition-all flex items-center justify-center" onclick="event.stopPropagation(); deleteNote('${note.id}');"><i class="fa-solid fa-trash-can" style="font-size: 14px; transform: scale(0.85);"></i></button>
-                        `;
-                        item.onclick = () => openNote(note.id);
-                        
-                        // 允许笔记自身被拖拽转移时间
-                        item.setAttribute('draggable', 'true');
-                        item.addEventListener('dragstart', (e) => { draggedNoteId = note.id; e.dataTransfer.effectAllowed = 'move'; setTimeout(()=>item.classList.add('opacity-40'),0); });
-                        item.addEventListener('dragend', () => { draggedNoteId = null; item.classList.remove('opacity-40'); });
-
-                        listContainer.appendChild(item);
-                    });
+                    groupMap[dStr].forEach(note => listContainer.appendChild(buildNoteItem(note, finalKeyword)));
                     groupDiv.appendChild(listContainer);
                 }
                 container.appendChild(groupDiv);
             });
+        }
+
+        function noteDisplayTitle(note) {
+            if (note.title && note.title.trim() !== '') return note.title;
+            const text = stripTags(note.content).replace(/\u00a0/g, ' ').trim();
+            return text ? text.substring(0, 10) : '无标题';
+        }
+        function highlightKeyword(text, keyword) {
+            const safe = escapeHtml(text);
+            if (!keyword) return safe;
+            const idx = text.toLowerCase().indexOf(keyword);
+            if (idx === -1) return safe;
+            return escapeHtml(text.slice(0, idx)) + '<mark style="background:#fde68a;color:inherit;border-radius:2px;padding:0 1px;">' + escapeHtml(text.slice(idx, idx + keyword.length)) + '</mark>' + escapeHtml(text.slice(idx + keyword.length));
+        }
+        function buildNoteItem(note, keyword) {
+            const isSelected = note.id === activeNoteId;
+            const item = document.createElement('div');
+            item.className = `lp-note group ${isSelected ? 'sel' : ''}`;
+            item.innerHTML = `
+                <div class="flex items-center gap-1 truncate flex-1 pr-1">
+                    <i class="fa-${note.pinned ? 'solid fa-thumbtack' : 'regular fa-file-lines'} opacity-60"></i>
+                    <span class="truncate">${highlightKeyword(noteDisplayTitle(note), keyword)}</span>
+                </div>
+                <button class="opacity-0 group-hover:opacity-100 hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-900/40 px-1 py-0.5 rounded transition-all flex items-center justify-center" title="移入回收站"><i class="fa-solid fa-trash-can" style="font-size: 14px; transform: scale(0.85);"></i></button>
+            `;
+            item.querySelector('button').onclick = (e) => { e.stopPropagation(); deleteNote(note.id); };
+            item.onclick = () => openNote(note.id);
+            item.oncontextmenu = (e) => { e.preventDefault(); showNoteContextMenu(e, note.id); };
+            item.setAttribute('draggable', 'true');
+            item.addEventListener('dragstart', (e) => { draggedNoteId = note.id; e.dataTransfer.effectAllowed = 'move'; setTimeout(()=>item.classList.add('opacity-40'),0); });
+            item.addEventListener('dragend', () => { draggedNoteId = null; item.classList.remove('opacity-40'); });
+            return item;
+        }
+        function menuTogglePin() {
+            if(!currentMenuNoteId) return;
+            const target = notes.find(n => n.id === currentMenuNoteId);
+            if (target) { target.pinned = !target.pinned; saveLocalData(); renderDateTreeMenu(); }
+            document.getElementById('note-context-menu').classList.add('hidden');
         }
 
         function menuAddDateComment() {
@@ -795,6 +897,7 @@
             if(!currentMenuDateStr) return;
             if(confirm(`⚠️ 您确定要彻底销毁 [${currentMenuDateStr}] 这一天名下的全部记事本吗？此动作会使相关文档全部进入回收站。`)) {
                 const toTrash = notes.filter(n => n.dateStr === currentMenuDateStr);
+                toTrash.forEach(n => { n.deletedAt = Date.now(); n.pinned = false; });
                 trashBin.push(...toTrash);
                 notes = notes.filter(n => n.dateStr !== currentMenuDateStr);
                 delete dateMetadata[currentMenuDateStr];
@@ -807,33 +910,39 @@
         function openNote(id) {
             activeNoteId = id; const target = notes.find(n => n.id === id);
             if (target) {
+                isTrashPreview = false;
                 const titleInput = document.getElementById('note-title-input');
-                if (titleInput) titleInput.value = target.title || '';
-                document.getElementById('note-editor-richtext').innerHTML = target.content;
+                if (titleInput) { titleInput.value = target.title || ''; titleInput.readOnly = false; }
+                const editor = document.getElementById('note-editor-richtext');
+                editor.innerHTML = target.content || '';
+                editor.contentEditable = 'true';
                 renderDateTreeMenu();
                 updateLineNumbersCounter();
+                updateWordCount();
             }
         }
 
         // -----------------------------
         // 5. 编辑器输入与行数同步算法
         // -----------------------------
-        function handleEditorInput() { 
-            if (!activeNoteId) return; 
-            const idx = notes.findIndex(n => n.id === activeNoteId);
+        let treeRenderTimeout = null;
+        function handleEditorInput() {
+            if (!activeNoteId || isTrashPreview) return;
+            const editingId = activeNoteId;
+            const idx = notes.findIndex(n => n.id === editingId);
             if (idx !== -1) {
                 const titleInput = document.getElementById('note-title-input');
                 if (titleInput) notes[idx].title = titleInput.value;
                 notes[idx].content = document.getElementById('note-editor-richtext').innerHTML;
+                notes[idx].updatedAt = Date.now();
             }
             updateLineNumbersCounter();
-            renderDateTreeMenu(); 
+            updateWordCount();
+            setSaveStatus(currentLang === 'zh' ? '编辑中…' : 'Editing…');
+            if (treeRenderTimeout) clearTimeout(treeRenderTimeout);
+            treeRenderTimeout = setTimeout(renderDateTreeMenu, 350);
             if (saveTimeout) clearTimeout(saveTimeout);
-            saveTimeout = setTimeout(() => {
-                const idx2 = notes.findIndex(n => n.id === activeNoteId);
-                if (idx2 !== -1) notes[idx2].updatedAt = Date.now(); 
-                saveLocalData(); 
-            }, 1000); 
+            saveTimeout = setTimeout(saveLocalData, 1000);
         }
 
         function updateLineNumbersCounter() {
@@ -897,13 +1006,23 @@
             if(!fStr) return;
             if(isAll) {
                 const editor = document.getElementById('note-editor-richtext');
-                const escaped = fStr.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-                editor.innerHTML = editor.innerHTML.replace(new RegExp(escaped, 'g'), rStr);
+                let count = 0;
+                const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+                const textNodes = [];
+                while (walker.nextNode()) textNodes.push(walker.currentNode);
+                textNodes.forEach(node => {
+                    if (node.nodeValue.includes(fStr)) {
+                        count += node.nodeValue.split(fStr).length - 1;
+                        node.nodeValue = node.nodeValue.split(fStr).join(rStr);
+                    }
+                });
                 handleEditorInput();
-                alert("已全部替换完成");
+                alert(count > 0 ? `已全部替换完成，共 ${count} 处` : `未找到: "${fStr}"`);
             } else {
                 if(window.find(fStr, false, false, true, false, true, false)) {
-                    execCmd('insertHTML', rStr);
+                    execCmd('insertHTML', escapeHtml(rStr));
+                } else {
+                    alert(`未找到: "${fStr}"`);
                 }
             }
         }
@@ -1192,7 +1311,7 @@
                selectElem.value = "";
         }
         function clearAllFormat() { document.execCommand('removeFormat', false, null); document.execCommand('formatBlock', false, '<div>'); document.execCommand('backColor', false, 'transparent'); handleEditorInput(); }
-        function wrapHTML(startTag, endTag) { const selection = window.getSelection(); if (!selection.rangeCount) return; execCmd('insertHTML', startTag + selection.toString() + endTag); }
+        function wrapHTML(startTag, endTag) { const selection = window.getSelection(); if (!selection.rangeCount || selection.isCollapsed) return; execCmd('insertHTML', startTag + escapeHtml(selection.toString()) + endTag); }
 
         window.toggleImgLock = function(btn, e) {
             if(e) e.stopPropagation();
@@ -1476,7 +1595,7 @@
             const leftPanel = document.getElementById('left-panel'); const resizerLeft = document.getElementById('resizer-left');
             const rightPanel = document.getElementById('right-panel'); const resizerRight = document.getElementById('resizer-right');
             resizerLeft.addEventListener('mousedown', function(e) { e.preventDefault(); resizerLeft.classList.add('resizing'); document.body.classList.add('no-select'); document.addEventListener('mousemove', resizeLeft); document.addEventListener('mouseup', stopResizeLeft); });
-            function resizeLeft(e) { let newWidth = e.clientX - container.getBoundingClientRect().left; if (newWidth >= 110 && newWidth <= 480) leftPanel.style.width = newWidth + 'px'; }
+            function resizeLeft(e) { let newWidth = e.clientX - container.getBoundingClientRect().left; if (newWidth >= 110 && newWidth <= 340) leftPanel.style.width = newWidth + 'px'; }
             function stopResizeLeft() { resizerLeft.classList.remove('resizing'); document.body.classList.remove('no-select'); document.removeEventListener('mousemove', resizeLeft); document.removeEventListener('mouseup', stopResizeLeft); }
             
             resizerRight.addEventListener('mousedown', function(e) { e.preventDefault(); resizerRight.classList.add('resizing'); document.body.classList.add('no-select'); document.addEventListener('mousemove', resizeRight); document.addEventListener('mouseup', stopResizeRight); });
@@ -1490,6 +1609,9 @@
         function showNoteContextMenu(e, id) {
             e.stopPropagation();
             currentMenuNoteId = id;
+            const target = notes.find(n => n.id === id);
+            const pinLabel = document.getElementById('menu-pin-label');
+            if (pinLabel && target) pinLabel.textContent = target.pinned ? t('menu-unpin') : t('menu-pin');
             const menu = document.getElementById('note-context-menu');
             menu.classList.remove('hidden');
             menu.style.top = `${e.clientY + 5}px`;
@@ -1526,7 +1648,7 @@
         function deleteNote(id) {
             const idx = notes.findIndex(n => n.id === id); 
             if (idx !== -1) {
-                trashBin.push(notes.splice(idx, 1)[0]); saveLocalData();
+                const removed = notes.splice(idx, 1)[0]; removed.deletedAt = Date.now(); removed.pinned = false; trashBin.push(removed); saveLocalData();
                 if (activeNoteId === id) { if (notes.length > 0) openNote(notes[0].id); else createNewNoteByDate(getDateStr(Date.now())); } else { refreshAllViews(); }
             }
         }
@@ -1537,11 +1659,19 @@
             if (trashBin.length === 0) { container.innerHTML = `<p class="text-center py-8 text-slate-400 text-xs font-bold flex flex-col items-center gap-2"><i class="fa-solid fa-wind text-2xl"></i> 回收站为空</p>`; return; }
             trashBin.forEach((note) => {
                 const card = document.createElement('div'); card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-1 px-2 rounded relative group text-xs shadow-sm hover:shadow transition-all mb-1 cursor-pointer";
-                card.onclick = (e) => { if (!e.target.closest('button')) { document.getElementById('note-title-input').value = "[回收站预览] " + (note.title || '无标题'); document.getElementById('note-editor-richtext').innerHTML = note.content; } };
+                card.onclick = (e) => { if (!e.target.closest('button')) {
+                    isTrashPreview = true;
+                    const ti = document.getElementById('note-title-input');
+                    ti.value = "[回收站预览·只读] " + (note.title || '无标题'); ti.readOnly = true;
+                    const ed = document.getElementById('note-editor-richtext');
+                    ed.innerHTML = note.content || ''; ed.contentEditable = 'false';
+                    updateLineNumbersCounter(); updateWordCount();
+                    setSaveStatus(currentLang === 'zh' ? '回收站预览（只读），点左侧笔记返回' : 'Trash preview (read-only)');
+                } };
                 card.innerHTML = `
                     <div class="pr-14 truncate">
-                        <div class="font-bold text-slate-900 dark:text-slate-100 truncate mb-0 text-xs">${(note.title && note.title.trim() !== '') ? note.title : (note.content ? note.content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim().substring(0, 10) || '无标题' : '无标题')}</div>
-                        <span class="text-[10px] text-slate-500 font-medium">所属日期: ${note.dateStr}</span>
+                        <div class="font-bold text-slate-900 dark:text-slate-100 truncate mb-0 text-xs">${escapeHtml(noteDisplayTitle(note))}</div>
+                        <span class="text-[10px] text-slate-500 font-medium">所属日期: ${note.dateStr}${note.deletedAt ? ' · ' + Math.max(0, 30 - Math.floor((Date.now() - note.deletedAt) / 86400000)) + ' 天后自动清理' : ''}</span>
                     </div>
                     <div class="absolute right-1 top-1/2 -translate-y-1/2 flex gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
                         <button onclick="recoverDeletedFile('${note.id}'); event.stopPropagation();" title="恢复" class="p-1 bg-emerald-50 text-emerald-600 rounded"><i class="fa-solid fa-rotate-left text-[10px]"></i></button>
@@ -1559,6 +1689,71 @@
         // 9. 导入与导出引擎打包逻辑
         // -----------------------------
         function triggerImport(type) { if (type === 'md') document.getElementById('import-md-input').click(); if (type === 'txt') document.getElementById('import-txt-input').click(); }
+        function handleImportFile(event, type) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const text = String(reader.result || '');
+                let title = file.name.replace(/\.(md|txt)$/i, '');
+                let content = '';
+                if (type === 'md') {
+                    const heading = text.match(/^#\s+(.+)$/m);
+                    if (heading) title = heading[1].trim();
+                    content = (typeof marked !== 'undefined') ? marked.parse(text) : text.split(/\n{2,}/).map(p => '<div>' + escapeHtml(p).replace(/\n/g, '<br>') + '</div>').join('');
+                } else {
+                    content = text.split(/\n{2,}/).map(p => '<div>' + escapeHtml(p).replace(/\n/g, '<br>') + '</div>').join('') || '<div><br></div>';
+                }
+                const newDoc = { id: uid(), title, content, dateStr: getDateStr(Date.now()), updatedAt: Date.now() };
+                notes.unshift(newDoc);
+                saveLocalData();
+                openNote(newDoc.id);
+                alert(`已导入「${title}」`);
+            };
+            reader.onerror = () => alert('导入失败：文件读取出错');
+            reader.readAsText(file);
+        }
+        function exportBackup() {
+            const payload = { app: 'mangguo-notepad', version: 1, exportedAt: new Date().toISOString(), notes, trashBin, dateMetadata };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = '芒果记事本备份-' + getDateStr(Date.now()) + '.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+        function handleImportBackup(event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                let data;
+                try { data = JSON.parse(String(reader.result || '')); } catch (e) { alert('导入失败：不是有效的备份文件'); return; }
+                if (!data || !Array.isArray(data.notes)) { alert('导入失败：备份文件格式不对'); return; }
+                if (!confirm(`备份里有 ${data.notes.length} 篇笔记、${(data.trashBin || []).length} 篇回收站。导入会与现有笔记合并（同 id 以较新为准），确定导入吗？`)) return;
+                const mergeInto = (target, incoming) => {
+                    let added = 0, updated = 0;
+                    (incoming || []).forEach(item => {
+                        if (!item || !item.id) return;
+                        const idx = target.findIndex(n => n.id === item.id);
+                        if (idx === -1) { target.push(item); added++; }
+                        else if ((item.updatedAt || 0) > (target[idx].updatedAt || 0)) { target[idx] = item; updated++; }
+                    });
+                    return { added, updated };
+                };
+                const r1 = mergeInto(notes, data.notes);
+                mergeInto(trashBin, data.trashBin || []);
+                if (data.dateMetadata) dateMetadata = { ...data.dateMetadata, ...dateMetadata };
+                saveLocalData();
+                refreshAllViews();
+                if (notes.length > 0) openNote([...notes].sort((a,b) => b.updatedAt - a.updatedAt)[0].id);
+                alert(`导入完成：新增 ${r1.added} 篇，更新 ${r1.updated} 篇`);
+            };
+            reader.onerror = () => alert('导入失败：文件读取出错');
+            reader.readAsText(file);
+        }
        
        // --- 自动换行开关功能 ---
         let isWordWrap = true; // 默认开启换行
