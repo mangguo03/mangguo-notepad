@@ -160,6 +160,14 @@
     <input type="file" id="import-txt-input" accept=".txt" class="hidden" onchange="handleImportFile(event, 'txt')">
     <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" onchange="handleImportBackup(event)">
 
+    <div id="drop-overlay" class="hidden fixed inset-0 z-[99999] bg-emerald-500/20 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
+        <div class="bg-white dark:bg-slate-800 border-2 border-dashed border-emerald-500 rounded-xl px-10 py-8 text-center shadow-2xl">
+            <i class="fa-solid fa-file-arrow-up text-4xl text-emerald-500 mb-3"></i>
+            <p class="font-black text-slate-800 dark:text-slate-100">松开鼠标导入文件</p>
+            <p class="text-xs text-slate-400 mt-1">支持 .md / .txt 笔记、.json 备份，可多选</p>
+        </div>
+    </div>
+
     <div id="workspace-container" class="flex flex-1 overflow-hidden w-full bg-slate-200 dark:bg-slate-900 transition-colors duration-300">
         
         <!-- 2. 左侧栏：日期归档列表 -->
@@ -253,7 +261,13 @@
                                 <div class="h-px bg-slate-100 dark:bg-slate-700 w-full my-1"></div>
                                 <div class="px-4 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 font-black tracking-widest uppercase" data-i18n="title-import-export">导入导出</div>
                                 <button onclick="exportBackup(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
-                                    <i class="fa-solid fa-download text-emerald-500 w-4 text-center"></i> <span data-i18n="btn-export-backup">导出备份</span>
+                                    <i class="fa-solid fa-download text-emerald-500 w-4 text-center"></i> <span data-i18n="btn-export-backup">导出备份 (JSON)</span>
+                                </button>
+                                <button onclick="exportMarkdownAll(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-brands fa-markdown text-violet-500 w-4 text-center"></i> <span data-i18n="btn-export-md">导出 MD（全部）</span>
+                                </button>
+                                <button onclick="exportHtmlAll(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
+                                    <i class="fa-solid fa-file-code text-orange-500 w-4 text-center"></i> <span data-i18n="btn-export-html">导出 HTML（全部）</span>
                                 </button>
                                 <button onclick="document.getElementById('import-backup-input').click(); document.getElementById('settings-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-3 font-bold transition-colors">
                                     <i class="fa-solid fa-upload text-blue-500 w-4 text-center"></i> <span data-i18n="btn-import-backup">导入备份</span>
@@ -447,7 +461,7 @@
                 'title-align-left': '左对齐', 'title-align-center': '居中对齐', 'title-align-right': '右对齐', 'title-align-full': '两端对齐',
                 'search-placeholder': '搜索...', 'note-title-placeholder': '此处输入新随笔标题...', 'note-content-placeholder': '在这里直接排版书写，试试输入 # 加空格...',
                 'img-download': '下载', 'img-copy': '复制', 'img-cut': '剪切', 'img-delete': '删除', 'btn-got-it': '我知道了',
-                'title-import-export': '导入导出', 'btn-export-backup': '导出备份', 'btn-import-backup': '导入备份', 'btn-import-md': '导入 MD', 'btn-import-txt': '导入 TXT', 'pinned-title': '置顶', 'menu-pin': '置顶笔记', 'menu-unpin': '取消置顶', 'title-settings': '设置', 'title-history': '历史', 'title-ul': '无序列表', 'title-ol': '有序列表', 'title-code': '代码', 'title-clear': '清除格式', 'title-img': '插入图片', 'title-outdent': '减少缩进', 'title-indent': '增加缩进'
+                'title-import-export': '导入导出', 'btn-export-backup': '导出备份 (JSON)', 'btn-export-md': '导出 MD（全部）', 'btn-export-html': '导出 HTML（全部）', 'btn-import-backup': '导入备份', 'btn-import-md': '导入 MD', 'btn-import-txt': '导入 TXT', 'pinned-title': '置顶', 'menu-pin': '置顶笔记', 'menu-unpin': '取消置顶', 'title-settings': '设置', 'title-history': '历史', 'title-ul': '无序列表', 'title-ol': '有序列表', 'title-code': '代码', 'title-clear': '清除格式', 'title-img': '插入图片', 'title-outdent': '减少缩进', 'title-indent': '增加缩进'
             },
             en: {
                 'theme-title': 'Theme', 'theme-light': 'Light', 'theme-dark': 'Dark', 'theme-sys': 'System',
@@ -461,7 +475,7 @@
                 'title-align-left': 'Left', 'title-align-center': 'Center', 'title-align-right': 'Right', 'title-align-full': 'Justify',
                 'search-placeholder': 'Search...', 'note-title-placeholder': 'Enter new title here...', 'note-content-placeholder': 'Start writing here, try typing # then space...',
                 'img-download': 'Download', 'img-copy': 'Copy', 'img-cut': 'Cut', 'img-delete': 'Delete', 'btn-got-it': 'Got it',
-                'title-import-export': 'Import/Export', 'btn-export-backup': 'Export Backup', 'btn-import-backup': 'Import Backup', 'btn-import-md': 'Import MD', 'btn-import-txt': 'Import TXT', 'pinned-title': 'Pinned', 'menu-pin': 'Pin Note', 'menu-unpin': 'Unpin', 'title-settings': 'Settings', 'title-history': 'History', 'title-ul': 'Bullet', 'title-ol': 'Numbered', 'title-code': 'Code', 'title-clear': 'Clear', 'title-img': 'Insert Image', 'title-outdent': 'Outdent', 'title-indent': 'Indent'
+                'title-import-export': 'Import/Export', 'btn-export-backup': 'Export Backup (JSON)', 'btn-export-md': 'Export MD (All)', 'btn-export-html': 'Export HTML (All)', 'btn-import-backup': 'Import Backup', 'btn-import-md': 'Import MD', 'btn-import-txt': 'Import TXT', 'pinned-title': 'Pinned', 'menu-pin': 'Pin Note', 'menu-unpin': 'Unpin', 'title-settings': 'Settings', 'title-history': 'History', 'title-ul': 'Bullet', 'title-ol': 'Numbered', 'title-code': 'Code', 'title-clear': 'Clear', 'title-img': 'Insert Image', 'title-outdent': 'Outdent', 'title-indent': 'Indent'
             }
         };
 
@@ -1689,72 +1703,175 @@
         // 9. 导入与导出引擎打包逻辑
         // -----------------------------
         function triggerImport(type) { if (type === 'md') document.getElementById('import-md-input').click(); if (type === 'txt') document.getElementById('import-txt-input').click(); }
-        function handleImportFile(event, type) {
+        function importNoteFile(file, type) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const text = String(reader.result || '');
+                    let title = file.name.replace(/\.(md|txt)$/i, '');
+                    let content = '';
+                    if (type === 'md') {
+                        const heading = text.match(/^#\s+(.+)$/m);
+                        if (heading) title = heading[1].trim();
+                        content = (typeof marked !== 'undefined') ? marked.parse(text) : text.split(/\n{2,}/).map(par => '<div>' + escapeHtml(par).replace(/\n/g, '<br>') + '</div>').join('');
+                    } else {
+                        content = text.split(/\n{2,}/).map(par => '<div>' + escapeHtml(par).replace(/\n/g, '<br>') + '</div>').join('') || '<div><br></div>';
+                    }
+                    const newDoc = { id: uid(), title, content, dateStr: getDateStr(Date.now()), updatedAt: Date.now() };
+                    notes.unshift(newDoc);
+                    resolve(newDoc);
+                };
+                reader.onerror = () => resolve(null);
+                reader.readAsText(file);
+            });
+        }
+        async function handleImportFile(event, type) {
             const file = event.target.files && event.target.files[0];
             event.target.value = '';
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                const text = String(reader.result || '');
-                let title = file.name.replace(/\.(md|txt)$/i, '');
-                let content = '';
-                if (type === 'md') {
-                    const heading = text.match(/^#\s+(.+)$/m);
-                    if (heading) title = heading[1].trim();
-                    content = (typeof marked !== 'undefined') ? marked.parse(text) : text.split(/\n{2,}/).map(p => '<div>' + escapeHtml(p).replace(/\n/g, '<br>') + '</div>').join('');
-                } else {
-                    content = text.split(/\n{2,}/).map(p => '<div>' + escapeHtml(p).replace(/\n/g, '<br>') + '</div>').join('') || '<div><br></div>';
-                }
-                const newDoc = { id: uid(), title, content, dateStr: getDateStr(Date.now()), updatedAt: Date.now() };
-                notes.unshift(newDoc);
-                saveLocalData();
-                openNote(newDoc.id);
-                alert(`已导入「${title}」`);
-            };
-            reader.onerror = () => alert('导入失败：文件读取出错');
-            reader.readAsText(file);
+            const doc = await importNoteFile(file, type);
+            if (doc) { saveLocalData(); openNote(doc.id); alert(`已导入「${doc.title}」`); }
+            else alert('导入失败：文件读取出错');
+        }
+        function downloadFile(name, content, mime) {
+            const blob = new Blob([content], { type: mime });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = name;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         }
         function exportBackup() {
             const payload = { app: 'mangguo-notepad', version: 1, exportedAt: new Date().toISOString(), notes, trashBin, dateMetadata };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = '芒果记事本备份-' + getDateStr(Date.now()) + '.json';
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+            downloadFile('芒果记事本备份-' + getDateStr(Date.now()) + '.json', JSON.stringify(payload, null, 2), 'application/json');
+        }
+        function htmlToMarkdown(html) {
+            const root = document.createElement('div');
+            root.innerHTML = html || '';
+            const walk = (node) => {
+                if (node.nodeType === 3) return node.nodeValue.replace(/\u200b/g, '');
+                if (node.nodeType !== 1) return '';
+                const tag = node.tagName.toLowerCase();
+                const inner = Array.from(node.childNodes).map(walk).join('');
+                if (tag === 'br') return '\n';
+                if (tag === 'img') return '[图片]';
+                if (tag === 'h1') return '\n# ' + inner.trim() + '\n\n';
+                if (tag === 'h2') return '\n## ' + inner.trim() + '\n\n';
+                if (tag === 'h3') return '\n### ' + inner.trim() + '\n\n';
+                if (tag === 'b' || tag === 'strong') return '**' + inner + '**';
+                if (tag === 'i' || tag === 'em') return '*' + inner + '*';
+                if (tag === 'u') return inner;
+                if (tag === 'code') return '`' + inner + '`';
+                if (tag === 'blockquote') return '\n> ' + inner.trim().replace(/\n/g, '\n> ') + '\n\n';
+                if (tag === 'li') return '- ' + inner.trim() + '\n';
+                if (tag === 'ul' || tag === 'ol') return '\n' + inner + '\n';
+                if (tag === 'div' || tag === 'p') return inner + '\n';
+                return inner;
+            };
+            return Array.from(root.childNodes).map(walk).join('').replace(/\n{3,}/g, '\n\n').trim();
+        }
+        function sortedNotesForExport() {
+            return [...notes].sort((a, b) => (b.dateStr || '').localeCompare(a.dateStr || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+        }
+        function exportMarkdownAll() {
+            if (notes.length === 0) { alert('没有可导出的笔记'); return; }
+            const parts = sortedNotesForExport().map(n =>
+                '# ' + (n.title && n.title.trim() ? n.title.trim() : '无标题') + '\n\n' +
+                '> 日期：' + (n.dateStr || '') + (n.pinned ? ' · 置顶' : '') + '\n\n' +
+                htmlToMarkdown(n.content)
+            );
+            downloadFile('芒果记事本-' + getDateStr(Date.now()) + '.md', parts.join('\n\n---\n\n') + '\n', 'text/markdown;charset=utf-8');
+        }
+        function exportHtmlAll() {
+            if (notes.length === 0) { alert('没有可导出的笔记'); return; }
+            const sections = sortedNotesForExport().map(n =>
+                '<article><h1>' + escapeHtml(n.title && n.title.trim() ? n.title.trim() : '无标题') + '</h1>' +
+                '<p class="date">' + escapeHtml(n.dateStr || '') + (n.pinned ? ' · 置顶' : '') + '</p>' +
+                '<div class="content">' + (n.content || '') + '</div></article>'
+            ).join('\n<hr>\n');
+            const doc = '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8">' +
+                '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+                '<title>芒果记事本导出</title><style>' +
+                'body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:820px;margin:24px auto;padding:0 18px;color:#1f2937;line-height:1.75;}' +
+                'h1{font-size:26px;margin:28px 0 4px;} .date{color:#16a34a;font-weight:700;margin:0 0 12px;}' +
+                'hr{border:none;border-top:2px solid #bbf7d0;margin:36px 0;} img{max-width:100%;height:auto;}' +
+                '.custom-img-wrapper{position:relative;display:inline-block;} .img-lock-btn{display:none;}' +
+                'code{background:#f1f5f9;padding:1px 5px;border-radius:4px;} blockquote{border-left:4px solid #22c55e;margin:12px 0;padding:4px 14px;color:#475569;}' +
+                '</style></head><body>\n' + sections + '\n</body></html>';
+            downloadFile('芒果记事本-' + getDateStr(Date.now()) + '.html', doc, 'text/html;charset=utf-8');
+        }
+        function importBackupData(data) {
+            if (!data || !Array.isArray(data.notes)) { alert('导入失败：备份文件格式不对'); return false; }
+            if (!confirm(`备份里有 ${data.notes.length} 篇笔记、${(data.trashBin || []).length} 篇回收站。导入会与现有笔记合并（同 id 以较新为准），确定导入吗？`)) return false;
+            const mergeInto = (target, incoming) => {
+                let added = 0, updated = 0;
+                (incoming || []).forEach(item => {
+                    if (!item || !item.id) return;
+                    const idx = target.findIndex(n => n.id === item.id);
+                    if (idx === -1) { target.push(item); added++; }
+                    else if ((item.updatedAt || 0) > (target[idx].updatedAt || 0)) { target[idx] = item; updated++; }
+                });
+                return { added, updated };
+            };
+            const r1 = mergeInto(notes, data.notes);
+            mergeInto(trashBin, data.trashBin || []);
+            if (data.dateMetadata) dateMetadata = { ...data.dateMetadata, ...dateMetadata };
+            saveLocalData();
+            refreshAllViews();
+            if (notes.length > 0) openNote([...notes].sort((a,b) => b.updatedAt - a.updatedAt)[0].id);
+            alert(`导入完成：新增 ${r1.added} 篇，更新 ${r1.updated} 篇`);
+            return true;
+        }
+        function importBackupFile(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    let data;
+                    try { data = JSON.parse(String(reader.result || '')); } catch (e) { alert('导入失败：不是有效的备份文件'); resolve(false); return; }
+                    resolve(importBackupData(data));
+                };
+                reader.onerror = () => { alert('导入失败：文件读取出错'); resolve(false); };
+                reader.readAsText(file);
+            });
         }
         function handleImportBackup(event) {
             const file = event.target.files && event.target.files[0];
             event.target.value = '';
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                let data;
-                try { data = JSON.parse(String(reader.result || '')); } catch (e) { alert('导入失败：不是有效的备份文件'); return; }
-                if (!data || !Array.isArray(data.notes)) { alert('导入失败：备份文件格式不对'); return; }
-                if (!confirm(`备份里有 ${data.notes.length} 篇笔记、${(data.trashBin || []).length} 篇回收站。导入会与现有笔记合并（同 id 以较新为准），确定导入吗？`)) return;
-                const mergeInto = (target, incoming) => {
-                    let added = 0, updated = 0;
-                    (incoming || []).forEach(item => {
-                        if (!item || !item.id) return;
-                        const idx = target.findIndex(n => n.id === item.id);
-                        if (idx === -1) { target.push(item); added++; }
-                        else if ((item.updatedAt || 0) > (target[idx].updatedAt || 0)) { target[idx] = item; updated++; }
-                    });
-                    return { added, updated };
-                };
-                const r1 = mergeInto(notes, data.notes);
-                mergeInto(trashBin, data.trashBin || []);
-                if (data.dateMetadata) dateMetadata = { ...data.dateMetadata, ...dateMetadata };
-                saveLocalData();
-                refreshAllViews();
-                if (notes.length > 0) openNote([...notes].sort((a,b) => b.updatedAt - a.updatedAt)[0].id);
-                alert(`导入完成：新增 ${r1.added} 篇，更新 ${r1.updated} 篇`);
-            };
-            reader.onerror = () => alert('导入失败：文件读取出错');
-            reader.readAsText(file);
+            if (file) importBackupFile(file);
         }
-       
+        // 拖动文件到窗口直接导入（md / txt / json，可多选）
+        (function initDragDropImport() {
+            let dragDepth = 0;
+            const overlay = () => document.getElementById('drop-overlay');
+            const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+            window.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; overlay().classList.remove('hidden'); });
+            window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+            window.addEventListener('dragleave', (e) => { if (!hasFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (dragDepth === 0) overlay().classList.add('hidden'); });
+            window.addEventListener('drop', async (e) => {
+                if (!hasFiles(e)) return;
+                e.preventDefault();
+                dragDepth = 0;
+                overlay().classList.add('hidden');
+                const files = Array.from(e.dataTransfer.files || []);
+                let imported = 0, skipped = 0, lastDoc = null;
+                for (const file of files) {
+                    const name = file.name.toLowerCase();
+                    if (name.endsWith('.md')) { const d = await importNoteFile(file, 'md'); if (d) { imported++; lastDoc = d; } }
+                    else if (name.endsWith('.txt')) { const d = await importNoteFile(file, 'txt'); if (d) { imported++; lastDoc = d; } }
+                    else if (name.endsWith('.json')) { if (await importBackupFile(file)) imported++; }
+                    else skipped++;
+                }
+                if (imported > 0) {
+                    saveLocalData();
+                    refreshAllViews();
+                    if (lastDoc) openNote(lastDoc.id);
+                    alert(`拖放导入完成：成功 ${imported} 个文件` + (skipped ? `，跳过 ${skipped} 个不支持的文件` : ''));
+                } else if (skipped > 0) {
+                    alert('不支持这个文件格式，只支持 .md / .txt / .json');
+                }
+            });
+        })();
+
        // --- 自动换行开关功能 ---
         let isWordWrap = true; // 默认开启换行
         
