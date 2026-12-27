@@ -95,6 +95,35 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
+        /* 左侧面板 · 时间轴风格 */
+        #left-panel { background: #fffdf8; }
+        .dark #left-panel { background: #171310; border-color: #292019; }
+        .lp-top { background: transparent !important; border-bottom: 1px solid #f0e7d8 !important; }
+        .dark .lp-top { border-bottom-color: #292019 !important; }
+        .lp-search { background: #f5f0e6 !important; border: none !important; border-radius: 8px !important; box-shadow: none !important; font-weight: 600 !important; }
+        .lp-search:focus { outline: 2px solid #f59e0b55 !important; }
+        .dark .lp-search { background: #292019 !important; color: #f5ede1 !important; }
+        #date-tree-container { position: relative; padding: 12px 8px 16px 8px !important; }
+        #date-tree-container::before { content: ''; position: absolute; left: 19px; top: 10px; bottom: 10px; width: 2px; background: #e7dfcf; border-radius: 2px; }
+        .dark #date-tree-container::before { background: #3a2d20; }
+        .lp-group { position: relative; padding-left: 24px; margin-bottom: 14px; }
+        .lp-group::before { content: ''; position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; border: 2px solid #fffdf8; box-shadow: 0 0 0 2px #fde68a; z-index: 1; }
+        .dark .lp-group::before { border-color: #171310; box-shadow: 0 0 0 2px #92400e; }
+        .lp-head { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 1px 2px; border-radius: 6px; }
+        .lp-date { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 13px; color: #b45309; letter-spacing: .02em; flex: 1; min-width: 0; }
+        .dark .lp-date { color: #fbbf24; }
+        .lp-plus { width: 18px; height: 18px; border-radius: 50%; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all .15s; flex: none; }
+        .lp-plus:hover { background: #f59e0b; color: #fff; }
+        .dark .lp-plus { background: #3a2d20; color: #fbbf24; }
+        .lp-more { color: #c4b49a; padding: 0 3px; font-size: 12px; }
+        .lp-more:hover { color: #b45309; }
+        .lp-list { padding-top: 3px; }
+        .lp-note { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 5px 8px; margin: 2px 0; border-radius: 7px; font-size: 13px; font-weight: 600; color: #44403c; cursor: pointer; transition: all .15s; }
+        .lp-note:hover { background: #faf5ea; }
+        .dark .lp-note { color: #e7ddd0; }
+        .dark .lp-note:hover { background: #241b14; }
+        .lp-note.sel { background: linear-gradient(90deg, #f59e0b, #d97706); color: #fff; font-weight: 800; box-shadow: 0 3px 10px rgba(217,119,6,.35); }
+        .lp-note.sel i { opacity: .9 !important; }
         .line-numbers { font-family: monospace; text-align: right; padding-right: 8px; color: #94a3b8; user-select: none; }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
@@ -117,10 +146,10 @@
         <!-- 2. 左侧栏：日期归档列表 -->
         <aside id="left-panel" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col flex-shrink-0 overflow-hidden border-r border-slate-200 panel-large-text transition-all relative z-50 h-full" style="width: 180px; min-width: 110px; max-width: 200px;">
             <!-- 顶部关键字搜索与排序 -->
-            <div class="p-2 border-b border-slate-200 dark:border-slate-700 space-y-2 flex-shrink-0 bg-slate-100/60 dark:bg-slate-800/60">
+            <div class="lp-top p-2.5 space-y-2 flex-shrink-0">
                 <div class="relative flex items-center">
                     <i class="fa-solid fa-magnifying-glass absolute left-2 text-slate-400 text-[14px]"></i>
-                    <input type="text" id="left-search-input" oninput="renderDateTreeMenu()" placeholder="搜索关键字..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-600 rounded py-1 pl-6 pr-2 text-[13px] font-bold outline-none focus:border-blue-500 transition-all shadow-inner">
+                    <input type="text" id="left-search-input" oninput="renderDateTreeMenu()" placeholder="搜索关键字..." class="lp-search w-full py-1.5 pl-7 pr-2 text-[13px] outline-none transition-all">
                 </div>
                 
                 <div class="flex items-center justify-between px-1">
@@ -141,7 +170,7 @@
                 </div>
             </div>
             <!-- 日期折叠与笔记树 -->
-            <div id="date-tree-container" class="flex-1 overflow-y-auto p-1.5 space-y-1 select-none"></div>
+            <div id="date-tree-container" class="flex-1 overflow-y-auto select-none"></div>
         </aside>
         
         <div id="resizer-left" class="resizer hidden md:block dark:bg-slate-700"></div>
@@ -210,6 +239,13 @@
 
                 <div class="px-2 py-1 flex flex-nowrap gap-2 select-none flex-shrink-0 z-10 w-full overflow-x-auto" style="scrollbar-width: none; -ms-overflow-style: none;">
                     <div id="editor-format-bar" class="flex items-center gap-1 w-max flex-nowrap pb-0.5">
+                        <select onchange="applyHeadingFormat(this)" class="w-[92px] px-1.5 py-0.5 text-[11px] font-black text-violet-600 dark:text-violet-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded border border-slate-200 dark:border-slate-600 outline-none cursor-pointer bg-slate-50 dark:bg-slate-700">
+                            <option value="" data-i18n="fmt-heading" hidden>标题</option>
+                            <option value="DIV" data-i18n="p">恢复正文</option>
+                            <option value="H1" data-i18n="h1">一级标题</option>
+                            <option value="H2" data-i18n="h2">二级标题</option>
+                            <option value="H3" data-i18n="h3">三级标题</option>
+                        </select>
                         <select onchange="changeFontSizeAndRestore(this)" class="w-[80px] px-1.5 py-0.5 text-[11px] font-black text-fuchsia-600 dark:text-fuchsia-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded border border-slate-200 dark:border-slate-600 outline-none cursor-pointer bg-slate-50 dark:bg-slate-700">
                             <option value="" data-i18n="fmt-size">字号</option>
                             <option value="1" data-i18n="sz-1">1号 (10px)</option>
@@ -219,13 +255,6 @@
                             <option value="5" data-i18n="sz-5">5号 (24px)</option>
                             <option value="6" data-i18n="sz-6">6号 (32px)</option>
                             <option value="7" data-i18n="sz-7">7号 (48px)</option>
-                        </select>
-                        <select onchange="applyHeadingFormat(this)" class="w-[80px] px-1.5 py-0.5 text-[11px] font-black text-violet-600 dark:text-violet-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded border border-slate-200 dark:border-slate-600 outline-none cursor-pointer bg-slate-50 dark:bg-slate-700">
-                            <option value="" data-i18n="fmt-heading" hidden>标题</option>
-                            <option value="DIV" data-i18n="p">恢复正文</option>
-                            <option value="H1" data-i18n="h1">一级标题</option>
-                            <option value="H2" data-i18n="h2">二级标题</option>
-                            <option value="H3" data-i18n="h3">三级标题</option>
                         </select>
                         <div class="h-4 w-[1px] bg-slate-300 dark:bg-slate-600 mx-0.5"></div>
                         <button onmousedown="event.preventDefault();" onclick="execCmd('insertUnorderedList')" class="px-2 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded border border-slate-200 dark:border-slate-600" title="无序列表" data-i18n-title="title-ul"><i class="fa-solid fa-list-ul text-orange-500"></i></button>
@@ -632,10 +661,10 @@
                 const meta = dateMetadata[dStr];
 
                 const groupDiv = document.createElement('div');
-                groupDiv.className = "bg-white dark:bg-slate-800/60 rounded border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm";
+                groupDiv.className = "lp-group";
                 
                 const head = document.createElement('div');
-                head.className = "p-1 bg-slate-100/70 dark:bg-slate-900/40 flex items-center justify-between cursor-pointer hover:bg-slate-200/50 transition-colors date-drop-target";
+                head.className = "lp-head date-drop-target";
                 head.onclick = () => { meta.collapsed = !meta.collapsed; saveLocalData(); renderDateTreeMenu(); };
                 
                 // 允许拖拽笔记改变日期
@@ -651,14 +680,14 @@
 
                 const leftArea = document.createElement('div');
                 // 1. 缩小一点点字号 (10px)，加紧字间距 (tracking-tighter)，缩小图标间距 (gap-0.5)
-                leftArea.className = "flex items-center gap-0.5 font-black text-[14px] text-slate-700 dark:text-slate-200 truncate flex-1 tracking-tighter";
+                leftArea.className = "lp-date truncate";
                 const caret = meta.collapsed ? "fa-caret-right" : "fa-caret-down";
                 
                 // 2. 将 2026-06-19 精简为 26/06/19 格式，省出大量空间
                 const shortDate = dStr.substring(2).replace(/-/g, '/'); 
                 
                 leftArea.innerHTML = `
-                    <i class="fa-solid ${caret} text-emerald-500 w-2.5"></i>
+                    <i class="fa-solid ${caret} w-2.5" style="color:#d97706"></i>
                     <span>${shortDate}</span>
                     ${meta.comment ? `<span class="text-[8px] font-normal text-amber-700 bg-amber-100 dark:bg-amber-900/50 dark:text-amber-300 px-0.5 rounded truncate max-w-[40px] ml-0.5 tracking-normal">${meta.comment}</span>` : ''}
                 `;
@@ -667,12 +696,12 @@
                 rightActions.className = "flex items-center gap-0.5 shrink-0";
                 
                 const plus = document.createElement('button');
-                plus.className = "text-emerald-500 hover:text-emerald-600 font-bold p-0.5";
-                plus.innerHTML = `<i class="fa-solid fa-circle-plus text-base"></i>`;
+                plus.className = "lp-plus";
+                plus.innerHTML = `<i class="fa-solid fa-plus"></i>`;
                 plus.onclick = (e) => { e.stopPropagation(); createNewNoteByDate(dStr); };
 
                 const more = document.createElement('button');
-                more.className = "text-slate-400 hover:text-slate-600 px-0.5";
+                more.className = "lp-more";
                 more.innerHTML = `<i class="fa-solid fa-ellipsis-vertical"></i>`;
                 more.onclick = (e) => {
                     e.stopPropagation(); currentMenuDateStr = dStr;
@@ -686,11 +715,11 @@
 
                 if(!meta.collapsed) {
                     const listContainer = document.createElement('div');
-                    listContainer.className = "p-1 space-y-0.5 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700";
+                    listContainer.className = "lp-list";
                     groupMap[dStr].forEach(note => {
                         const isSelected = note.id === activeNoteId;
                         const item = document.createElement('div');
-                        item.className = `px-1 py-0.5 rounded text-[13px] font-bold cursor-pointer truncate flex items-center justify-between group transition-all ${isSelected ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-800 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50'}`;
+                        item.className = `lp-note group ${isSelected ? 'sel' : ''}`;
                         item.innerHTML = `
                             <div class="flex items-center gap-1 truncate flex-1 pr-1">
                                 <i class="fa-regular fa-file-lines opacity-60"></i>
