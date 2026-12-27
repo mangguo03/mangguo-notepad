@@ -106,9 +106,11 @@
         #date-tree-container { position: relative; padding: 12px 8px 16px 8px !important; }
         #date-tree-container::before { content: ''; position: absolute; left: 19px; top: 10px; bottom: 10px; width: 2px; background: #cfe6d6; border-radius: 2px; }
         .dark #date-tree-container::before { background: #24402e; }
-        .lp-group { position: relative; padding-left: 24px; margin-bottom: 14px; border-top: 1px solid #b9dcc4; padding-top: 10px; }
-        .lp-group:first-child { border-top: none; padding-top: 0; }
-        .dark .lp-group { border-top-color: #24402e; }
+        .lp-group { position: relative; padding-left: 24px; margin-bottom: 14px; padding-top: 10px; }
+        .lp-group::after { content: ''; position: absolute; left: 32px; right: 0; top: 0; border-top: 1px solid #b9dcc4; }
+        .lp-group:first-child { padding-top: 0; }
+        .lp-group:first-child::after { display: none; }
+        .dark .lp-group::after { border-top-color: #24402e; }
         .lp-group::before { content: ''; position: absolute; left: 5px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 2px solid #f7fcf8; box-shadow: 0 0 0 2px #bbf7d0; z-index: 1; }
         .dark .lp-group::before { border-color: #0e1712; box-shadow: 0 0 0 2px #166534; }
         .lp-group:first-child::before { top: 5px; }
