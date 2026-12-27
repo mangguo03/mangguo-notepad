@@ -106,9 +106,12 @@
         #date-tree-container { position: relative; padding: 12px 8px 16px 8px !important; }
         #date-tree-container::before { content: ''; position: absolute; left: 19px; top: 10px; bottom: 10px; width: 2px; background: #cfe6d6; border-radius: 2px; }
         .dark #date-tree-container::before { background: #24402e; }
-        .lp-group { position: relative; padding-left: 24px; margin-bottom: 14px; }
-        .lp-group::before { content: ''; position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 2px solid #f7fcf8; box-shadow: 0 0 0 2px #bbf7d0; z-index: 1; }
+        .lp-group { position: relative; padding-left: 24px; margin-bottom: 14px; border-top: 1px solid #b9dcc4; padding-top: 10px; }
+        .lp-group:first-child { border-top: none; padding-top: 0; }
+        .dark .lp-group { border-top-color: #24402e; }
+        .lp-group::before { content: ''; position: absolute; left: 5px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 2px solid #f7fcf8; box-shadow: 0 0 0 2px #bbf7d0; z-index: 1; }
         .dark .lp-group::before { border-color: #0e1712; box-shadow: 0 0 0 2px #166534; }
+        .lp-group:first-child::before { top: 5px; }
         .lp-head { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 1px 2px; border-radius: 6px; }
         .lp-date { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 13px; color: #15803d; letter-spacing: .02em; flex: 1; min-width: 0; }
         .dark .lp-date { color: #4ade80; }
@@ -250,7 +253,7 @@
                             <option value="" data-i18n="fmt-size">字号</option>
                             <option value="1" data-i18n="sz-1">1号 (10px)</option>
                             <option value="2" data-i18n="sz-2">2号 (13px)</option>
-                            <option value="3" data-i18n="sz-3">3号 (16px)</option>
+                            <option value="3" data-i18n="sz-3">3号 (16px) 默认</option>
                             <option value="4" data-i18n="sz-4">4号 (18px)</option>
                             <option value="5" data-i18n="sz-5">5号 (24px)</option>
                             <option value="6" data-i18n="sz-6">6号 (32px)</option>
@@ -399,7 +402,7 @@
                 'lang-toggle': '切换语言 / EN', 'app-title': '芒果记',
                 'btn-new-note': '新建', 'btn-new-folder': '自定义日期',
                 'label-editor': '编辑栏', 'trash-title': '回收站', 'trash-empty': '回收站空空如也',
-                'fmt-size': '字号', 'sz-1': '1号 (10px)', 'sz-2': '2号 (13px)', 'sz-3': '3号 (16px)', 'sz-4': '4号 (18px)', 'sz-5': '5号 (24px)', 'sz-6': '6号 (32px)', 'sz-7': '7号 (48px)',
+                'fmt-size': '字号', 'sz-1': '1号 (10px)', 'sz-2': '2号 (13px)', 'sz-3': '3号 (16px) 默认', 'sz-4': '4号 (18px)', 'sz-5': '5号 (24px)', 'sz-6': '6号 (32px)', 'sz-7': '7号 (48px)',
                 'fmt-heading': '标题', 'h1': '一级标题', 'h2': '二级标题', 'h3': '三级标题', 'p': '恢复正文',
                 'color-default': '默认', 'color-white': '白', 'color-red': '红', 'color-yellow': '黄', 'color-blue': '蓝', 'color-green': '绿', 'color-black': '黑',
                 'fmt-img': '图', 'btn-recover': '恢复', 'btn-empty': '清空', 'about-soft': '关于软件',
@@ -413,7 +416,7 @@
                 'lang-toggle': 'Lang / 中文', 'app-title': 'Local Note',
                 'btn-new-note': 'New', 'btn-new-folder': 'Custom Date',
                 'label-editor': 'Editor', 'trash-title': 'Trash', 'trash-empty': 'Trash is empty',
-                'fmt-size': 'Size', 'sz-1': 'Sz 1 (10px)', 'sz-2': 'Sz 2 (13px)', 'sz-3': 'Sz 3 (16px)', 'sz-4': 'Sz 4 (18px)', 'sz-5': 'Sz 5 (24px)', 'sz-6': 'Sz 6 (32px)', 'sz-7': 'Sz 7 (48px)',
+                'fmt-size': 'Size', 'sz-1': 'Sz 1 (10px)', 'sz-2': 'Sz 2 (13px)', 'sz-3': 'Sz 3 (16px) Default', 'sz-4': 'Sz 4 (18px)', 'sz-5': 'Sz 5 (24px)', 'sz-6': 'Sz 6 (32px)', 'sz-7': 'Sz 7 (48px)',
                 'fmt-heading': 'Heading', 'h1': 'Heading 1', 'h2': 'Heading 2', 'h3': 'Heading 3', 'p': 'Restore Text',
                 'color-default': 'Auto', 'color-white': 'W', 'color-red': 'R', 'color-yellow': 'Y', 'color-blue': 'B', 'color-green': 'G', 'color-black': 'Bk',
                 'fmt-img': 'Img', 'btn-recover': 'Restore', 'btn-empty': 'Empty', 'about-soft': 'About',
