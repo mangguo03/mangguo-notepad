@@ -109,7 +109,20 @@
         .lp-group { position: relative; padding-left: 24px; margin-bottom: 14px; padding-top: 10px; }
         .lp-group::after { content: ''; position: absolute; left: 32px; right: 0; top: 0; border-top: 1px solid #b9dcc4; }
         .lp-group:first-child { padding-top: 0; }
-        .lp-group:first-child::after { display: none; }
+        .lp-group:first-child::after, .lp-group.lp-first::after { display: none; }
+        .lp-group.lp-first { padding-top: 0; }
+        .lp-group.lp-first::before { top: 5px; }
+        .lp-year { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; background: #f7fcf8; padding: 6px 2px 8px; margin: 4px 0 2px; border-radius: 8px; }
+        .lp-year:hover { background: #eefaf1; }
+        .dark .lp-year { background: #0e1712; }
+        .dark .lp-year:hover { background: #12241a; }
+        .lp-year .caret { color: #16a34a; font-size: 12px; flex: none; }
+        .lp-year b { font-size: 15px; color: #14532d; letter-spacing: .04em; flex: none; }
+        .dark .lp-year b { color: #86efac; }
+        .lp-year .line { flex: 1; height: 2px; background: linear-gradient(90deg, #22c55e, #bbf7d0); border-radius: 2px; }
+        .dark .lp-year .line { background: linear-gradient(90deg, #22c55e, #14532d); }
+        .lp-year .count { font-size: 11px; color: #16a34a; background: #dcfce7; padding: 1px 8px; border-radius: 999px; font-weight: 700; flex: none; }
+        .dark .lp-year .count { background: #14532d; color: #86efac; }
         .dark .lp-group::after { border-top-color: #24402e; }
         .lp-group::before { content: ''; position: absolute; left: 5px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 2px solid #f7fcf8; box-shadow: 0 0 0 2px #bbf7d0; z-index: 1; }
         .dark .lp-group::before { border-color: #0e1712; box-shadow: 0 0 0 2px #166534; }
@@ -661,12 +674,35 @@
             let sortedDates = Object.keys(groupMap).sort((a,b) => isDateDescending ? b.localeCompare(a) : a.localeCompare(b));
             if(sortedDates.length === 0) { container.innerHTML = `<p class="text-slate-400 text-center text-[11px] py-4 font-bold">无匹配数据</p>`; return; }
 
+            let currentYear = null;
             sortedDates.forEach(dStr => {
+                const year = dStr.substring(0, 4);
+                const yearKey = 'year-' + year;
+                if(!dateMetadata[yearKey]) dateMetadata[yearKey] = { collapsed: false };
+                const yearMeta = dateMetadata[yearKey];
+                const yearCollapsed = yearMeta.collapsed && !finalKeyword && !currentFilterDateStr;
+                const isFirstInYear = year !== currentYear;
+                if(isFirstInYear) {
+                    currentYear = year;
+                    const yearCount = displayNotes.filter(n => n.dateStr.substring(0,4) === year).length;
+                    const yearHead = document.createElement('div');
+                    yearHead.className = "lp-year";
+                    yearHead.title = currentLang === 'zh' ? '点击折叠 / 展开' : 'Click to collapse / expand';
+                    yearHead.innerHTML = `
+                        <i class="fa-solid ${yearCollapsed ? 'fa-caret-right' : 'fa-caret-down'} caret"></i>
+                        <b>${currentLang === 'zh' ? year + '年' : year}</b>
+                        <span class="line"></span>
+                        <span class="count">${yearCount} ${currentLang === 'zh' ? '篇' : 'notes'}</span>
+                    `;
+                    yearHead.onclick = () => { yearMeta.collapsed = !yearMeta.collapsed; saveLocalData(); renderDateTreeMenu(); };
+                    container.appendChild(yearHead);
+                }
+                if(yearCollapsed) return;
                 if(!dateMetadata[dStr]) dateMetadata[dStr] = { comment: '', collapsed: false };
                 const meta = dateMetadata[dStr];
 
                 const groupDiv = document.createElement('div');
-                groupDiv.className = "lp-group";
+                groupDiv.className = "lp-group" + (isFirstInYear ? " lp-first" : "");
                 
                 const head = document.createElement('div');
                 head.className = "lp-head date-drop-target";
@@ -689,7 +725,7 @@
                 const caret = meta.collapsed ? "fa-caret-right" : "fa-caret-down";
                 
                 // 2. 将 2026-06-19 精简为 26/06/19 格式，省出大量空间
-                const shortDate = dStr.substring(2).replace(/-/g, '/'); 
+                const shortDate = dStr.substring(5).replace(/-/g, '/'); // 年份已在栏头，只显示月/日
                 
                 leftArea.innerHTML = `
                     <i class="fa-solid ${caret} w-2.5" style="color:#16a34a"></i>
